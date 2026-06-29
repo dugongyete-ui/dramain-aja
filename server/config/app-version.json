@@ -1,0 +1,10 @@
+{
+  "currentVersion": "1.0.0",
+  "minimumVersion": "1.0.0",
+  "forceUpdate": false,
+  "updateMessage": "Versi baru Dramain Aja tersedia dengan fitur dan perbaikan baru! Silakan update untuk pengalaman terbaik.",
+  "downloadUrl": "",
+  "playStoreUrl": "",
+  "appStoreUrl": "",
+  "_instructions": "CARA MENGGUNAKAN: 1) Set 'minimumVersion' ke versi terendah yang masih diizinkan. 2) Set 'forceUpdate' ke true untuk memaksa update. 3) Isi 'downloadUrl' dengan link APK atau Play Store setelah build sukses."
+}

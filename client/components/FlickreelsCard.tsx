@@ -18,8 +18,6 @@ export function FlickreelsCard({ drama, onPress, size = "medium", showRank = fal
   const cardWidth = size === "small" ? 120 : size === "large" ? (SCREEN_WIDTH - Spacing.lg * 2 - Spacing.md) / 2 : 140;
   const cardHeight = size === "small" ? 160 : size === "large" ? 200 : 180;
 
-  const episodeCount = typeof drama.upload_num === 'string' ? parseInt(drama.upload_num) : drama.upload_num;
-
   return (
     <Pressable
       onPress={onPress}
@@ -38,22 +36,10 @@ export function FlickreelsCard({ drama, onPress, size = "medium", showRank = fal
           colors={["transparent", "rgba(0,0,0,0.8)"]}
           style={styles.gradient}
         />
-        
-        {showRank && drama.rank_sort && (
-          <View style={styles.rankBadge}>
-            <ThemedText style={styles.rankText}>#{drama.rank_sort}</ThemedText>
-          </View>
-        )}
-
-        {drama.hot_num && (
-          <View style={styles.hotBadge}>
-            <ThemedText style={styles.hotText}>{drama.hot_num}</ThemedText>
-          </View>
-        )}
 
         <View style={styles.episodeBadge}>
           <ThemedText style={styles.episodeText}>
-            {episodeCount} Ep
+            {drama.episodes} Ep
           </ThemedText>
         </View>
       </View>
@@ -61,12 +47,6 @@ export function FlickreelsCard({ drama, onPress, size = "medium", showRank = fal
       <ThemedText style={styles.title} numberOfLines={2}>
         {drama.title}
       </ThemedText>
-
-      {drama.playlet_tag_name && drama.playlet_tag_name.length > 0 && (
-        <ThemedText style={styles.tags} numberOfLines={1}>
-          {drama.playlet_tag_name.slice(0, 2).join(" | ")}
-        </ThemedText>
-      )}
     </Pressable>
   );
 }

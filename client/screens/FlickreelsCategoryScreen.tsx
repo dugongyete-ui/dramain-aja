@@ -49,8 +49,8 @@ export default function FlickreelsCategoryScreen() {
         setAllDramas(data.items);
       } else {
         setAllDramas((prev) => {
-          const existingIds = new Set(prev.map(d => d.playlet_id));
-          const newItems = data.items.filter(d => !existingIds.has(d.playlet_id));
+          const existingIds = new Set(prev.map(d => d.id));
+          const newItems = data.items.filter(d => !existingIds.has(d.id));
           return [...prev, ...newItems];
         });
       }
@@ -76,7 +76,7 @@ export default function FlickreelsCategoryScreen() {
 
   const handleDramaPress = (drama: FlickreelsDrama) => {
     navigation.navigate("FlickreelsDetail", {
-      dramaId: drama.playlet_id,
+      dramaId: drama.id,
       title: drama.title,
       poster: drama.cover,
     });
@@ -152,7 +152,7 @@ export default function FlickreelsCategoryScreen() {
       <FlatList
         data={allDramas}
         renderItem={renderItem}
-        keyExtractor={(item, index) => `${item.playlet_id}-${index}`}
+        keyExtractor={(item, index) => `${item.id}-${index}`}
         numColumns={2}
         contentContainerStyle={[
           styles.listContent,

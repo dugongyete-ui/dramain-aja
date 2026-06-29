@@ -63,26 +63,23 @@ export default function FlickreelsWatchScreen() {
     staleTime: 5 * 60 * 1000,
   });
 
-  const episodes = dramaData?.list || [];
+  const episodes = dramaData?.episodes || [];
   const totalEpisodes = episodes.length;
   const totalPages = Math.ceil(totalEpisodes / EPISODES_PER_PAGE);
 
   const sortedEpisodes = useMemo(() => {
-    return [...episodes].sort((a, b) => a.chapter_num - b.chapter_num);
+    return [...episodes].sort((a, b) => a.number - b.number);
   }, [episodes]);
 
   const episodeNumbers = useMemo(() => {
-    return sortedEpisodes.map(ep => ep.chapter_num);
+    return sortedEpisodes.map(ep => ep.number);
   }, [sortedEpisodes]);
 
   const currentEpisodePosition = useMemo(() => {
     const pos = episodeNumbers.indexOf(currentEpisode);
-    // If episode not found by number, try to find closest episode
     if (pos === -1 && sortedEpisodes.length > 0) {
-      // Try to find episode by chapter_num matching
-      const directMatch = sortedEpisodes.findIndex(ep => ep.chapter_num === currentEpisode);
+      const directMatch = sortedEpisodes.findIndex(ep => ep.number === currentEpisode);
       if (directMatch !== -1) return directMatch;
-      // Default to first episode if not found
       return 0;
     }
     return pos;
@@ -90,19 +87,13 @@ export default function FlickreelsWatchScreen() {
 
   const currentEpisodeData = sortedEpisodes[Math.max(0, currentEpisodePosition)];
   
-  // Handle missing play_url - try to get from alternative sources or show error
   const videoUrl = useMemo(() => {
     if (!currentEpisodeData) return null;
-    
-    // Try play_url first
-    if (currentEpisodeData.play_url && currentEpisodeData.play_url.trim() !== '') {
-      return currentEpisodeData.play_url;
+    if (currentEpisodeData.hlsUrl && currentEpisodeData.hlsUrl.trim() !== '') {
+      return currentEpisodeData.hlsUrl;
     }
-    
-    // Log warning for debugging
-    console.warn(`Episode ${currentEpisode} has no play_url:`, currentEpisodeData);
     return null;
-  }, [currentEpisodeData, currentEpisode]);
+  }, [currentEpisodeData]);
 
   const player = useVideoPlayer(videoUrl, (p) => {
     p.loop = false;
@@ -604,20 +595,20 @@ export default function FlickreelsWatchScreen() {
               >
                 {currentPageEpisodes.map((episode) => (
                   <Pressable
-                    key={episode.chapter_id}
+                    key={episode.chapterId}
                     style={[
                       styles.episodeBox,
-                      episode.chapter_num === currentEpisode && styles.episodeBoxActive,
+                      episode.number === currentEpisode && styles.episodeBoxActive,
                     ]}
-                    onPress={() => handleEpisodePress(episode.chapter_num)}
+                    onPress={() => handleEpisodePress(episode.number)}
                   >
                     <ThemedText
                       style={[
                         styles.episodeBoxText,
-                        episode.chapter_num === currentEpisode && styles.episodeBoxTextActive,
+                        episode.number === currentEpisode && styles.episodeBoxTextActive,
                       ]}
                     >
-                      {episode.chapter_num}
+                      {episode.number}
                     </ThemedText>
                   </Pressable>
                 ))}

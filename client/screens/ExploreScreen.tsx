@@ -38,6 +38,7 @@ const GENRES: GenreCard[] = [
 
 const PLATFORMS = [
   { id: "goodshort", name: "GoodShort", color: "#E50914" },
+  { id: "flickreels", name: "Flickreels", color: "#06B6D4" },
 ];
 
 export default function ExploreScreen() {

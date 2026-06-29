@@ -130,8 +130,8 @@ export default function FlickreelsDetailScreen() {
   };
 
   const handleWatchFirst = () => {
-    const sortedEpisodes = [...(data?.list || [])].sort((a, b) => a.chapter_num - b.chapter_num);
-    const firstEpisode = sortedEpisodes[0]?.chapter_num || 1;
+    const sortedEpisodes = [...(data?.episodes || [])].sort((a, b) => a.number - b.number);
+    const firstEpisode = sortedEpisodes[0]?.number || 1;
     handleWatchEpisode(firstEpisode);
   };
 
@@ -148,7 +148,7 @@ export default function FlickreelsDetailScreen() {
   }
 
   const coverImage = data.cover || poster;
-  const episodes = data.list || [];
+  const episodes = data.episodes || [];
 
   return (
     <View style={styles.container}>
@@ -211,9 +211,9 @@ export default function FlickreelsDetailScreen() {
 
           <View style={styles.synopsisSection}>
             <ThemedText style={styles.sectionTitle}>Sinopsis</ThemedText>
-            {data.introduce || data.description ? (
+            {data.desc ? (
               <ThemedText style={styles.description} numberOfLines={3}>
-                {data.introduce || data.description}
+                {data.desc}
               </ThemedText>
             ) : (
               <ThemedText style={styles.descriptionPlaceholder}>
@@ -229,39 +229,19 @@ export default function FlickreelsDetailScreen() {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.episodesList}
             >
-              {episodes.map((episode, idx) => (
+              {episodes.map((episode) => (
                 <Pressable
-                  key={episode.chapter_id}
-                  onPress={() => handleWatchEpisode(episode.chapter_num)}
+                  key={episode.chapterId}
+                  onPress={() => handleWatchEpisode(episode.number)}
                   style={styles.episodeItem}
                 >
                   <View style={styles.episodeThumbnail}>
-                    {episode.chapter_cover ? (
-                      <Image
-                        source={{ uri: episode.chapter_cover }}
-                        style={styles.episodeImage}
-                        resizeMode="cover"
-                      />
-                    ) : (
-                      <View style={styles.episodePlaceholder}>
-                        <Ionicons name="play-circle" size={30} color={Colors.dark.primary} />
-                      </View>
-                    )}
-                    <View style={styles.episodeOverlay}>
-                      <ThemedText style={styles.episodeNumber}>EP {episode.chapter_num}</ThemedText>
+                    <View style={styles.episodePlaceholder}>
+                      <Ionicons name="play-circle" size={30} color={Colors.dark.primary} />
                     </View>
-                    {episode.duration > 0 && (
-                      <View style={styles.durationBadge}>
-                        <ThemedText style={styles.durationText}>
-                          {Math.floor(episode.duration / 60)}:{(episode.duration % 60).toString().padStart(2, '0')}
-                        </ThemedText>
-                      </View>
-                    )}
-                    {episode.is_lock === 1 && (
-                      <View style={styles.lockBadge}>
-                        <Ionicons name="lock-closed" size={12} color={Colors.dark.text} />
-                      </View>
-                    )}
+                    <View style={styles.episodeOverlay}>
+                      <ThemedText style={styles.episodeNumber}>EP {episode.number}</ThemedText>
+                    </View>
                   </View>
                 </Pressable>
               ))}

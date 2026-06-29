@@ -59,7 +59,7 @@ export default function FlickreelsSearchScreen() {
 
   const handleDramaPress = (drama: FlickreelsDrama) => {
     navigation.navigate("FlickreelsDetail", {
-      dramaId: drama.playlet_id,
+      dramaId: drama.id,
       title: drama.title,
       poster: drama.cover,
     });
@@ -141,7 +141,7 @@ export default function FlickreelsSearchScreen() {
       <FlatList
         data={allDramas}
         renderItem={renderItem}
-        keyExtractor={(item, index) => `search-${item.playlet_id}-${index}`}
+        keyExtractor={(item, index) => `search-${item.id}-${index}`}
         numColumns={2}
         contentContainerStyle={[
           styles.listContent,

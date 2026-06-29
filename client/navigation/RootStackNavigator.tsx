@@ -73,9 +73,9 @@ export type RootStackParamList = {
   DramadashCategory: { categoryKey: string; title: string };
   DramadashWatch: { dramaId: number; episodeNumber: number; title: string; totalEpisodes?: number };
   DramadashSearch: undefined;
-  FlickreelsDetail: { dramaId: number; title: string; poster?: string };
+  FlickreelsDetail: { dramaId: string; title: string; poster?: string };
   FlickreelsCategory: { categoryKey: string; title: string };
-  FlickreelsWatch: { dramaId: number; episodeNum: number; title: string };
+  FlickreelsWatch: { dramaId: string; episodeNum: number; title: string };
   FlickreelsSearch: undefined;
   MeloloDetail: { dramaId: string; title: string; cover?: string };
   MeloloCategory: { categoryKey: string; title: string };

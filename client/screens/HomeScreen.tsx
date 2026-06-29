@@ -89,7 +89,7 @@ export default function HomeScreen() {
   const [radreelCategory, setRadreelCategory] = useState("foryou");
   const [dotdramaCategory, setDotdramaCategory] = useState("foryou");
   const [dramadashCategory, setDramadashCategory] = useState("foryou");
-  const [flickreelsCategory, setFlickreelsCategory] = useState("foryou");
+  const [flickreelsCategory, setFlickreelsCategory] = useState("trending");
   const [meloloCategory, setMeloloCategory] = useState("foryou");
   const [netshortCategory, setNetshortCategory] = useState("foryou");
   const [meloshortCategory, setMeloshortCategory] = useState("foryou");
@@ -433,7 +433,7 @@ export default function HomeScreen() {
 
   const handleFlickreelsPress = (drama: FlickreelsDrama) => {
     navigation.navigate("FlickreelsDetail", { 
-      dramaId: drama.playlet_id, 
+      dramaId: drama.id,
       title: drama.title,
       poster: drama.cover,
     });

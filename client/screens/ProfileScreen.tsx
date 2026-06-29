@@ -72,7 +72,7 @@ export default function ProfileScreen() {
         navigation.navigate("DramadashDetail", { dramaId: parseInt(id), title, poster: cover });
         break;
       case "flickreels":
-        navigation.navigate("FlickreelsDetail", { dramaId: parseInt(id), title, poster: cover });
+        navigation.navigate("FlickreelsDetail", { dramaId: id, title, poster: cover });
         break;
       case "melolo":
         navigation.navigate("MeloloDetail", { dramaId: id, title, cover });
@@ -115,7 +115,7 @@ export default function ProfileScreen() {
         navigation.navigate("DramadashWatch", { dramaId: parseInt(id), episodeNumber: episode, title });
         break;
       case "flickreels":
-        navigation.navigate("FlickreelsWatch", { dramaId: parseInt(id), episodeNum: episode, title });
+        navigation.navigate("FlickreelsWatch", { dramaId: id, episodeNum: episode, title });
         break;
       case "melolo":
         navigation.navigate("MeloloDetail", { dramaId: id, title, cover });

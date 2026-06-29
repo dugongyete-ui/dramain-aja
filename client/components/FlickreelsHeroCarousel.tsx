@@ -44,16 +44,13 @@ export function FlickreelsHeroCarousel({ dramas, onDramaPress }: FlickreelsHeroC
   };
 
   const renderItem = ({ item }: { item: FlickreelsDrama }) => {
-    const backgroundImage = item.background || item.cover;
-    const episodeCount = typeof item.upload_num === 'string' ? parseInt(item.upload_num) : item.upload_num;
-
     return (
       <Pressable
         style={styles.slide}
         onPress={() => onDramaPress(item)}
       >
         <Image
-          source={{ uri: backgroundImage }}
+          source={{ uri: item.cover }}
           style={styles.backgroundImage}
           resizeMode="cover"
         />
@@ -75,26 +72,9 @@ export function FlickreelsHeroCarousel({ dramas, onDramaPress }: FlickreelsHeroC
             <ThemedText style={styles.title} numberOfLines={2}>
               {item.title}
             </ThemedText>
-            {item.introduce && (
-              <ThemedText style={styles.description} numberOfLines={2}>
-                {item.introduce}
-              </ThemedText>
-            )}
             <View style={styles.meta}>
-              <ThemedText style={styles.episodes}>{episodeCount} Episode</ThemedText>
-              {item.hot_num && (
-                <ThemedText style={styles.hot}>{item.hot_num} views</ThemedText>
-              )}
+              <ThemedText style={styles.episodes}>{item.episodes} Episode</ThemedText>
             </View>
-            {item.playlet_tag_name && item.playlet_tag_name.length > 0 && (
-              <View style={styles.tags}>
-                {item.playlet_tag_name.slice(0, 3).map((tag, idx) => (
-                  <View key={idx} style={styles.tag}>
-                    <ThemedText style={styles.tagText}>{tag}</ThemedText>
-                  </View>
-                ))}
-              </View>
-            )}
           </View>
         </View>
       </Pressable>
@@ -113,7 +93,7 @@ export function FlickreelsHeroCarousel({ dramas, onDramaPress }: FlickreelsHeroC
         showsHorizontalScrollIndicator={false}
         onScroll={handleScroll}
         scrollEventThrottle={16}
-        keyExtractor={(item, index) => `hero-${item.playlet_id}-${index}`}
+        keyExtractor={(item, index) => `hero-${item.id}-${index}`}
         renderItem={renderItem}
         getItemLayout={(_, index) => ({
           length: ITEM_WIDTH,

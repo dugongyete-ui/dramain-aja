@@ -53,7 +53,7 @@ export function FlickreelsSection({
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.listContent}
-          keyExtractor={(item, index) => `${item.playlet_id}-${index}`}
+          keyExtractor={(item, index) => `${item.id}-${index}`}
           renderItem={({ item, index }) => (
             <FlickreelsCard
               drama={item}

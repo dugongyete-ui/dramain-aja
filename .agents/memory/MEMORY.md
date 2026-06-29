@@ -1,0 +1,1 @@
+- [GoodShort Platform Integration](goodshort-platform.md) — default + only visible platform; all 10 old platforms hidden from UI (code kept), GoodShort uses /home?channelId with Referer header for HLS

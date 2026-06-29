@@ -44,6 +44,9 @@ import { MeloshortSection } from "@/components/MeloshortSection";
 import { ReelshortHeroCarousel } from "@/components/ReelshortHeroCarousel";
 import { ReelshortCategoryPills, REELSHORT_CATEGORIES } from "@/components/ReelshortCategoryPills";
 import { ReelshortSection } from "@/components/ReelshortSection";
+import { GoodshortHeroCarousel } from "@/components/GoodshortHeroCarousel";
+import { GoodshortCategoryPills, GOODSHORT_CATEGORIES } from "@/components/GoodshortCategoryPills";
+import { GoodshortSection } from "@/components/GoodshortSection";
 import { PlatformSwitcher } from "@/components/PlatformSwitcher";
 import { HeroSkeleton, DramaSectionSkeleton } from "@/components/LoadingSkeletons";
 import { ErrorState } from "@/components/ErrorState";
@@ -58,6 +61,8 @@ import { fetchMeloloHome, fetchMeloloByCategory } from "@/lib/melolo-api";
 import { fetchNetshortHome, fetchNetshortByCategory } from "@/lib/netshort-api";
 import { fetchMeloshortHome, fetchMeloshortByCategory, fetchMeloshortTopn } from "@/lib/meloshort-api";
 import { fetchReelshortHome, fetchReelshortTrending, fetchReelshortByCategory } from "@/lib/reelshort-api";
+import { fetchGoodshortHome, fetchGoodshortByCategory } from "@/lib/goodshort-api";
+import { GoodshortDrama } from "@/constants/goodshort-api";
 import { CATEGORIES, Drama } from "@/constants/api";
 import { DramaboxBook } from "@/constants/dramabox-api";
 import { RadreelDrama } from "@/constants/radreel-api";
@@ -89,7 +94,8 @@ export default function HomeScreen() {
   const [netshortCategory, setNetshortCategory] = useState("foryou");
   const [meloshortCategory, setMeloshortCategory] = useState("foryou");
   const [reelshortCategory, setReelshortCategory] = useState("20047701");
-  
+  const [goodshortCategory, setGoodshortCategory] = useState("hot");
+
   const selectedCat = CATEGORIES.find((c) => c.key === selectedCategory);
   const selectedDramaboxCat = DRAMABOX_CATEGORIES.find((c) => c.key === dramaboxCategory);
   const selectedRadreelCat = RADREEL_CATEGORIES.find((c) => c.key === radreelCategory);
@@ -100,6 +106,7 @@ export default function HomeScreen() {
   const selectedNetshortCat = NETSHORT_CATEGORIES.find((c) => c.key === netshortCategory);
   const selectedMeloshortCat = MELOSHORT_CATEGORIES.find((c) => c.key === meloshortCategory);
   const selectedReelshortCat = REELSHORT_CATEGORIES.find((c) => c.key === reelshortCategory);
+  const selectedGoodshortCat = GOODSHORT_CATEGORIES.find((c) => c.key === goodshortCategory);
   const isFreeReels = platform === "freereels";
   const isDramabox = platform === "dramabox";
   const isRadreel = platform === "radreel";
@@ -110,6 +117,7 @@ export default function HomeScreen() {
   const isNetshort = platform === "netshort";
   const isMeloshort = platform === "meloshort";
   const isReelshort = platform === "reelshort";
+  const isGoodshort = platform === "goodshort";
 
   const { data: popularData, isLoading: popularLoading, error: popularError, refetch: refetchPopular } = useQuery({
     queryKey: ["dramas", "popular", 0],
@@ -312,6 +320,22 @@ export default function HomeScreen() {
     retry: 1,
   });
 
+  const { data: goodshortHotData, isLoading: goodshortHotLoading, error: goodshortHotError, refetch: refetchGoodshortHot } = useQuery({
+    queryKey: ["goodshort", "hot", 1],
+    queryFn: () => fetchGoodshortHome(-1, 1, "in"),
+    staleTime: 5 * 60 * 1000,
+    enabled: isGoodshort,
+    retry: 2,
+  });
+
+  const { data: goodshortCategoryData, isLoading: goodshortCategoryLoading, error: goodshortCategoryError, refetch: refetchGoodshortCategory } = useQuery({
+    queryKey: ["goodshort", "category", goodshortCategory],
+    queryFn: () => fetchGoodshortByCategory(goodshortCategory, 1),
+    staleTime: 5 * 60 * 1000,
+    enabled: isGoodshort,
+    retry: 2,
+  });
+
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -335,9 +359,11 @@ export default function HomeScreen() {
       await Promise.all([refetchMeloshortHome(), refetchMeloshortTopn(), refetchMeloshortCategory()]);
     } else if (isReelshort) {
       await Promise.all([refetchReelshortTrending(), refetchReelshortCategory()]);
+    } else if (isGoodshort) {
+      await Promise.all([refetchGoodshortHot(), refetchGoodshortCategory()]);
     }
     setRefreshing(false);
-  }, [isFreeReels, isDramabox, isRadreel, isDotdrama, isDramadash, isFlickreels, isMelolo, isNetshort, isMeloshort, isReelshort, refetchPopular, refetchCategory, refetchNewDramas, refetchDramaboxTrending, refetchDramaboxCategory, refetchRadreelHome, refetchRadreelRank, refetchRadreelRecommend, refetchDotdramaList, refetchDotdramaTerbaru, refetchDotdramaRanking, refetchDotdramaKoleksi, refetchDramadashBanner, refetchDramadashCategory, refetchFlickreelsHome, refetchFlickreelsCategory, refetchMeloloHome, refetchMeloloCategory, refetchNetshortHome, refetchNetshortCategory, refetchMeloshortHome, refetchMeloshortTopn, refetchMeloshortCategory, refetchReelshortTrending, refetchReelshortCategory]);
+  }, [isFreeReels, isDramabox, isRadreel, isDotdrama, isDramadash, isFlickreels, isMelolo, isNetshort, isMeloshort, isReelshort, isGoodshort, refetchPopular, refetchCategory, refetchNewDramas, refetchDramaboxTrending, refetchDramaboxCategory, refetchRadreelHome, refetchRadreelRank, refetchRadreelRecommend, refetchDotdramaList, refetchDotdramaTerbaru, refetchDotdramaRanking, refetchDotdramaKoleksi, refetchDramadashBanner, refetchDramadashCategory, refetchFlickreelsHome, refetchFlickreelsCategory, refetchMeloloHome, refetchMeloloCategory, refetchNetshortHome, refetchNetshortCategory, refetchMeloshortHome, refetchMeloshortTopn, refetchMeloshortCategory, refetchReelshortTrending, refetchReelshortCategory, refetchGoodshortHot, refetchGoodshortCategory]);
 
   const handleDramaPress = (drama: Drama) => {
     navigation.navigate("DramaDetail", { dramaKey: drama.key, title: drama.title });
@@ -466,6 +492,19 @@ export default function HomeScreen() {
     navigation.navigate("ReelshortCategory", { categoryKey, title });
   };
 
+  const handleGoodshortPress = (drama: GoodshortDrama) => {
+    navigation.navigate("GoodshortDetail", {
+      bookId: drama.bookId,
+      title: drama.bookName,
+      cover: drama.cover,
+      chapterCount: drama.chapterCount,
+    });
+  };
+
+  const handleGoodshortSeeAll = (categoryKey: string, title: string) => {
+    navigation.navigate("GoodshortCategory", { categoryKey, title });
+  };
+
   const handleSearchPress = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     if (isFreeReels) {
@@ -488,6 +527,7 @@ export default function HomeScreen() {
       navigation.navigate("MeloshortSearch");
     } else if (isReelshort) {
       navigation.navigate("ReelshortSearch");
+    } else if (isGoodshort) {
     }
   };
 
@@ -509,6 +549,8 @@ export default function HomeScreen() {
     ? (meloshortHomeLoading && meloshortCategoryLoading)
     : isReelshort
     ? (reelshortTrendingLoading && reelshortCategoryLoading)
+    : isGoodshort
+    ? (goodshortHotLoading && goodshortCategoryLoading)
     : dotdramaListLoading;
   const hasError = isFreeReels 
     ? (popularError && categoryError) 
@@ -526,6 +568,8 @@ export default function HomeScreen() {
     ? (netshortHomeError && netshortCategoryError)
     : isMeloshort
     ? (meloshortHomeError && meloshortCategoryError)
+    : isGoodshort
+    ? (goodshortHotError && goodshortCategoryError)
     : (dotdramaListError && !dotdramaListData);
 
   return (
@@ -1577,6 +1621,73 @@ export default function HomeScreen() {
                     <Feather name="arrow-right" size={16} color={Colors.dark.primary} />
                     <ThemedText style={styles.switchPlatformText}>Beralih ke Dramabox</ThemedText>
                   </Pressable>
+                </View>
+              </Animated.View>
+            ) : null}
+          </>
+        ) : isGoodshort ? (
+          <>
+            {goodshortHotLoading ? (
+              <HeroSkeleton />
+            ) : goodshortHotData?.items && goodshortHotData.items.length > 0 ? (
+              <Animated.View entering={FadeInDown.duration(500).delay(150)}>
+                <GoodshortHeroCarousel
+                  dramas={goodshortHotData.items}
+                  onDramaPress={handleGoodshortPress}
+                />
+              </Animated.View>
+            ) : null}
+
+            <Animated.View entering={FadeInDown.duration(400).delay(200)}>
+              <GoodshortCategoryPills
+                selectedCategory={goodshortCategory}
+                onCategoryChange={setGoodshortCategory}
+              />
+            </Animated.View>
+
+            {goodshortCategoryLoading ? (
+              <DramaSectionSkeleton />
+            ) : (
+              <View key={`goodshort-${goodshortCategory}`}>
+                <GoodshortSection
+                  title={selectedGoodshortCat?.label || "Tren"}
+                  dramas={goodshortCategoryData?.items || []}
+                  onDramaPress={handleGoodshortPress}
+                  hasMore={goodshortCategoryData?.hasMore || false}
+                  onSeeAll={() => handleGoodshortSeeAll(goodshortCategory, selectedGoodshortCat?.label || "Tren")}
+                  showEmptyState={true}
+                />
+              </View>
+            )}
+
+            {!goodshortHotLoading && !goodshortCategoryLoading &&
+             (goodshortHotError || goodshortCategoryError || (!goodshortHotData?.items?.length && !goodshortCategoryData?.items?.length)) ? (
+              <Animated.View entering={FadeInDown.duration(400)} style={styles.downContainer}>
+                <View style={styles.downCard}>
+                  <View style={styles.downIconWrapper}>
+                    <Feather name="alert-circle" size={32} color={Colors.dark.primary} />
+                  </View>
+                  <ThemedText style={styles.downTitle}>Server Sedang Maintenance</ThemedText>
+                  <View style={styles.downDivider} />
+                  <ThemedText style={styles.downMessage}>
+                    GoodShort API sedang mengalami gangguan teknis. Tim kami sedang bekerja untuk memulihkan layanan.
+                  </ThemedText>
+                  <View style={styles.downStatusRow}>
+                    <View style={styles.statusDot} />
+                    <ThemedText style={styles.statusText}>Status: Tidak Tersedia</ThemedText>
+                  </View>
+                  <View style={styles.downActions}>
+                    <Pressable
+                      style={({ pressed }) => [
+                        styles.refreshButton,
+                        pressed && styles.refreshButtonPressed,
+                      ]}
+                      onPress={onRefresh}
+                    >
+                      <Feather name="refresh-cw" size={16} color="#FFFFFF" />
+                      <ThemedText style={styles.refreshButtonText}>Coba Lagi</ThemedText>
+                    </Pressable>
+                  </View>
                 </View>
               </Animated.View>
             ) : null}

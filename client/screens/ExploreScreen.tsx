@@ -37,16 +37,7 @@ const GENRES: GenreCard[] = [
 ];
 
 const PLATFORMS = [
-  { id: "freereels", name: "FreeReels", color: "#E50914" },
-  { id: "dramabox", name: "Dramabox", color: "#8B5CF6" },
-  { id: "radreel", name: "RadReel", color: "#10B981" },
-  { id: "dotdrama", name: "DotDrama", color: "#F43F5E" },
-  { id: "dramadash", name: "DramaDash", color: "#F97316" },
-  { id: "flickreels", name: "FlickReels", color: "#06B6D4" },
-  { id: "melolo", name: "Melolo", color: "#EC4899" },
-  { id: "netshort", name: "NetShort", color: "#8B5CF6" },
-  { id: "meloshort", name: "MeloShort", color: "#14B8A6" },
-  { id: "reelshort", name: "ReelShort", color: "#FF6B35" },
+  { id: "goodshort", name: "GoodShort", color: "#E50914" },
 ];
 
 export default function ExploreScreen() {
@@ -58,52 +49,11 @@ export default function ExploreScreen() {
 
   const handleGenrePress = (genre: GenreCard) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    if (platform === "freereels") {
-      navigation.navigate("Category", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "dramabox") {
-      navigation.navigate("DramaboxCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "radreel") {
-      navigation.navigate("RadreelCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "dotdrama") {
-      navigation.navigate("DotdramaCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "dramadash") {
-      navigation.navigate("DramadashCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "flickreels") {
-      navigation.navigate("FlickreelsCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "melolo") {
-      navigation.navigate("MeloloCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "netshort") {
-      navigation.navigate("NetshortCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "meloshort") {
-      navigation.navigate("MeloshortCategory", { categoryKey: genre.id, title: genre.name });
-    } else if (platform === "reelshort") {
-      navigation.navigate("ReelshortCategory", { categoryKey: genre.id, title: genre.name });
-    }
+    navigation.navigate("GoodshortCategory", { categoryKey: genre.id, title: genre.name });
   };
 
   const handleSearchPress = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    if (platform === "freereels") {
-      navigation.navigate("Search");
-    } else if (platform === "dramabox") {
-      navigation.navigate("DramaboxSearch");
-    } else if (platform === "radreel") {
-      navigation.navigate("RadreelSearch");
-    } else if (platform === "dotdrama") {
-      navigation.navigate("DotdramaSearch");
-    } else if (platform === "dramadash") {
-      navigation.navigate("DramadashSearch");
-    } else if (platform === "flickreels") {
-      navigation.navigate("FlickreelsSearch");
-    } else if (platform === "melolo") {
-      navigation.navigate("MeloloSearch");
-    } else if (platform === "netshort") {
-      navigation.navigate("NetshortSearch");
-    } else if (platform === "meloshort") {
-      navigation.navigate("MeloshortSearch");
-    } else if (platform === "reelshort") {
-      navigation.navigate("ReelshortSearch");
-    }
   };
 
   const handlePlatformPress = (platformId: string) => {

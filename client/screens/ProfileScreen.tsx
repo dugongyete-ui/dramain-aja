@@ -86,6 +86,9 @@ export default function ProfileScreen() {
       case "reelshort":
         navigation.navigate("ReelshortDetail", { bookId: id, title, cover });
         break;
+      case "goodshort":
+        navigation.navigate("GoodshortDetail", { bookId: id, title, cover: cover || "", chapterCount: 0 });
+        break;
       default:
         navigation.navigate("DramaDetail", { dramaKey: id, title });
     }
@@ -125,6 +128,9 @@ export default function ProfileScreen() {
         break;
       case "reelshort":
         navigation.navigate("ReelshortWatch", { bookId: id, episodeNumber: episode, title });
+        break;
+      case "goodshort":
+        navigation.navigate("GoodshortWatch", { bookId: id, episodeNumber: episode, title, totalEpisodes: 0 });
         break;
       default:
         navigation.navigate("Watch", { dramaKey: id, episodeNumber: episode, title });

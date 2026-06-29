@@ -43,6 +43,9 @@ import ReelshortDetailScreen from "@/screens/ReelshortDetailScreen";
 import ReelshortWatchScreen from "@/screens/ReelshortWatchScreen";
 import ReelshortSearchScreen from "@/screens/ReelshortSearchScreen";
 import ReelshortCategoryScreen from "@/screens/ReelshortCategoryScreen";
+import GoodshortDetailScreen from "@/screens/GoodshortDetailScreen";
+import GoodshortWatchScreen from "@/screens/GoodshortWatchScreen";
+import GoodshortCategoryScreen from "@/screens/GoodshortCategoryScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 import { Colors } from "@/constants/theme";
 
@@ -90,6 +93,9 @@ export type RootStackParamList = {
   ReelshortCategory: { categoryKey: string; title: string };
   ReelshortWatch: { bookId: string; episodeNumber: number; title: string; totalEpisodes?: number };
   ReelshortSearch: undefined;
+  GoodshortDetail: { bookId: string; title: string; cover: string; chapterCount: number };
+  GoodshortWatch: { bookId: string; episodeNumber: number; title: string; totalEpisodes: number };
+  GoodshortCategory: { categoryKey: string; title: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -433,6 +439,31 @@ export default function RootStackNavigator() {
       <Stack.Screen
         name="ReelshortCategory"
         component={ReelshortCategoryScreen}
+        options={({ route }) => ({
+          headerTitle: route.params.title,
+          headerTransparent: true,
+          headerBlurEffect: "dark",
+        })}
+      />
+      <Stack.Screen
+        name="GoodshortDetail"
+        component={GoodshortDetailScreen}
+        options={{
+          headerTitle: "",
+          headerTransparent: true,
+        }}
+      />
+      <Stack.Screen
+        name="GoodshortWatch"
+        component={GoodshortWatchScreen}
+        options={{
+          headerShown: false,
+          orientation: "all",
+        }}
+      />
+      <Stack.Screen
+        name="GoodshortCategory"
+        component={GoodshortCategoryScreen}
         options={({ route }) => ({
           headerTitle: route.params.title,
           headerTransparent: true,

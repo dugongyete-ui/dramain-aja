@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from "react";
 
-export type Platform = "freereels" | "dramabox" | "radreel" | "dotdrama" | "dramadash" | "flickreels" | "melolo" | "netshort" | "meloshort" | "reelshort";
+export type Platform = "freereels" | "dramabox" | "radreel" | "dotdrama" | "dramadash" | "flickreels" | "melolo" | "netshort" | "meloshort" | "reelshort" | "goodshort";
 
 interface PlatformContextType {
   platform: Platform;
@@ -15,25 +15,14 @@ interface PlatformProviderProps {
 }
 
 export function PlatformProvider({ children }: PlatformProviderProps) {
-  const [platform, setPlatformState] = useState<Platform>("freereels");
+  const [platform, setPlatformState] = useState<Platform>("goodshort");
 
   const setPlatform = useCallback((newPlatform: Platform) => {
     setPlatformState(newPlatform);
   }, []);
 
   const togglePlatform = useCallback(() => {
-    setPlatformState((prev) => {
-      if (prev === "freereels") return "dramabox";
-      if (prev === "dramabox") return "radreel";
-      if (prev === "radreel") return "dotdrama";
-      if (prev === "dotdrama") return "dramadash";
-      if (prev === "dramadash") return "flickreels";
-      if (prev === "flickreels") return "melolo";
-      if (prev === "melolo") return "netshort";
-      if (prev === "netshort") return "meloshort";
-      if (prev === "meloshort") return "reelshort";
-      return "freereels";
-    });
+    setPlatformState("goodshort");
   }, []);
 
   return (
